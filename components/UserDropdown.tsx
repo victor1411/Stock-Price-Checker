@@ -1,3 +1,9 @@
+/* use client is a directive in Next.js that indicates that the 
+ component should be rendered on the client side. 
+ This is necessary for components that use hooks or other 
+ client-side features. In this case, NavItems uses the usePathname hook, 
+ which requires client-side rendering.*/
+
 "use client"
 import  { Button } from "@/components/ui/button"
 import {
@@ -14,18 +20,25 @@ import { LogOut } from "lucide-react"
 import NavItems from "@/components/NavItems";
 
 const UserDropdown = () => {
-    const router = useRouter();
-
-
+    /*we create a const router with userouter hook got from next/navigation */
+    const router = useRouter(); /*or used destructure like const {push} =
+    useRouter() and then we can use push("/sign-in") in the 
+    handleSignOut function instead of router.push("/sign-in")
+    /*we create a function called handleSignOut with an async keyword 
+    that returns a promise we then pass router path /sign-in into the 
+    router route*/
     const handleSignOut = async() => {
         router.push("/sign-in"); 
         
     }
-    const user = {name: "Umeh", email:"umehchukwuebukavictor@gmail.com"};
+    // Dummy user data for demonstration purposes
+    const user = {name: "Umeh", email:"contact@gmail.com"};
   return (
     <DropdownMenu>
         <DropdownMenuTrigger asChild>
+            {/* This a shadcn/ui button got from the shadcn website  */}
             <Button variant='ghost' className="flex items-center gap-3 text-gray-400 hover:text-yellow-500">
+                {/* The Avater is a component from shadcn/ui */}
                 <Avatar className="h-8 w-8">
                     <AvatarImage src="https://github.com/shadcn.png" />
                     <AvatarFallback className="bg-yellow-500 text-yellow-900 text-sm font-bold">
@@ -42,13 +55,13 @@ const UserDropdown = () => {
         <DropdownMenuContent className="text-gray-400">
             <DropdownMenuLabel>
             <div className="flex relative items-center gap-3 py-2">
-                <Avatar className="h-8 w-8">
+                <Avatar className="h-10 w-10">
                     <AvatarImage src="https://github.com/shadcn.png" />
                     <AvatarFallback className="bg-yellow-500 text-yellow-900 text-sm font-bold">
                         {user.name[0]}
                     </AvatarFallback>
                 </Avatar>
-                <div className="flex flex-col">
+                <div className="flex  flex-col ">
                     <span className="text-base font-medium text-gray-400">
                         {user.name}
                     </span>
@@ -63,7 +76,7 @@ const UserDropdown = () => {
             </DropdownMenuItem>
 
             <DropdownMenuSeparator className="hidden sm:block bg-gray-600" />
-            <nav>
+            <nav className = "sm:hidden">
                 <NavItems />
             </nav>
         </DropdownMenuContent>
@@ -71,4 +84,4 @@ const UserDropdown = () => {
   )
 }
 
-export default UserDropdown
+export default UserDropdown 

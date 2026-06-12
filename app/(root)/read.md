@@ -1,0 +1,1 @@
+The (root) tells next.js that this a route group which should not be include in the route's URL path. it is used for organization purpose so the path name will be /layout not /root
