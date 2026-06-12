@@ -25,6 +25,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
+    //By Appling the ClassName Dark to the root layout this tells tailwind to used dark mode throughout the entire app 
     <html lang="en" className="dark">
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
@@ -33,4 +34,4 @@ export default function RootLayout({
       </body>
     </html>
   );
-}
+} 
